@@ -1,0 +1,19 @@
+@"
+venv/
+.venv/
+env/
+
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+checkpoints/
+"@ | Set-Content .gitignore
