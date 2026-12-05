@@ -2,12 +2,14 @@
 import os
 import json
 import time
+import torch
+torch.manual_seed(42)
 
 from src.dataset import load_mnist
 from src.partitioner import partition_dataset
 from src.sisa import SISA
 from src.aggregator import evaluate_ensemble
-
+from src.partitioner import partition_dataset, validate_partitions
 
 def main():
 
@@ -42,7 +44,10 @@ def main():
     with open("./checkpoints/partition_metadata.json", "w") as f:
         json.dump(metadata, f, indent=4)
 
-    # 4. Initialize SISA
+    # 4. Validate partitions
+    validate_partitions(shards, sample_ids)
+
+    # 5. Initialize SISA
     print("\n[3] Initializing SISA...")
 
     sisa = SISA(
@@ -52,12 +57,12 @@ def main():
         learning_rate=0.001
     )
 
-    # 5. Train all shard models
+    # 6. Train all shard models
     print("\n[4] Training shard models...")
 
     models = sisa.train(shards)
 
-    # 6. Evaluate aggregated model
+    # 7. Evaluate aggregated model
     print("\n[5] Evaluating ensemble...")
 
     accuracy = evaluate_ensemble(

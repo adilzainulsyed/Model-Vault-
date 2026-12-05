@@ -56,3 +56,27 @@ def partition_dataset(
 
     return shards, metadata
 
+
+def validate_partitions(shards, original_sample_ids):
+
+    original_ids = set(original_sample_ids.tolist())
+    partitioned_ids = []
+
+    for shard in shards:
+        for slice_data in shard:
+            partitioned_ids.extend(
+                slice_data["sample_ids"].tolist()
+            )
+
+    partitioned_set = set(partitioned_ids)
+
+    assert len(partitioned_ids) == len(original_ids), \
+        "Some samples are missing or duplicated!"
+
+    assert len(partitioned_set) == len(partitioned_ids), \
+        "Duplicate sample IDs detected!"
+
+    assert partitioned_set == original_ids, \
+        "Partitioned IDs do not match original IDs!"
+
+    print("Partition validation successful!")
