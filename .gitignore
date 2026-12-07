@@ -1,3 +1,5 @@
+.env
+
 @"
 venv/
 .venv/
@@ -17,3 +19,4 @@ Thumbs.db
 
 checkpoints/
 "@ | Set-Content .gitignore
+

@@ -5,4 +5,7 @@ scikit-learn
 matplotlib
 tqdm
 fastapi
-uvicorn
+uvicorn[standard]
+psycopg[binary]
+python-dotenv
+SQLAlchemy>=2.0,<3.0
