@@ -3,85 +3,163 @@ import os
 import json
 import time
 import torch
-torch.manual_seed(42)
 
 from src.dataset import load_mnist
 from src.partitioner import partition_dataset
 from src.sisa import SISA
-from src.aggregator import evaluate_ensemble
-from src.partitioner import partition_dataset, validate_partitions
+from src.unlearning import unlearn_sample
+from src.retraining import full_retrain
+from src.evaluation import compare_models
+from src.aggregator import predict_ensemble
+
 
 def main():
 
-    print("\n========== MODELVAULT ==========")
-
-    start_time = time.time()
+    print("\n========== MODELVAULT DAY 2 ==========")
 
     # 1. Load dataset
     print("\n[1] Loading MNIST...")
 
     images, labels, sample_ids, test_loader = load_mnist()
 
-    print("Training samples:", len(images))
-
-    # 2. Partition dataset
-    print("\n[2] Creating shards and slices...")
+    # 2. Recreate the exact same partitions as Day 1
+    print("\n[2] Creating partitions...")
 
     shards, metadata = partition_dataset(
         images,
         labels,
         sample_ids,
         num_shards=5,
-        num_slices=5
+        num_slices=5,
+        seed=42
     )
 
-    print("Shards:", len(shards))
-    print("Slices per shard:", len(shards[0]))
-
-    # 3. Save partition metadata
-    os.makedirs("./checkpoints", exist_ok=True)
-
-    with open("./checkpoints/partition_metadata.json", "w") as f:
-        json.dump(metadata, f, indent=4)
-
-    # 4. Validate partitions
-    validate_partitions(shards, sample_ids)
-
-    # 5. Initialize SISA
-    print("\n[3] Initializing SISA...")
+    # 3. Train reproducible original SISA models
+    print("\n[3] Training original SISA models...")
 
     sisa = SISA(
         num_shards=5,
         num_slices=5,
         epochs=2,
+        learning_rate=0.001,
+        checkpoint_dir="./checkpoints"
+    )
+
+    original_models = sisa.train(shards)
+
+    # 4. Choose a sample for deletion
+    sample_id = 1250
+
+    print("\n[4] Starting selective unlearning...")
+
+    # Preserve original model references for comparison
+    original_models = list(original_models)
+
+    updated_model, unlearning_stats = unlearn_sample(
+        sample_id=sample_id,
+        shards=shards,
+        metadata=metadata,
+        checkpoint_dir="./checkpoints",
+        epochs=2,
         learning_rate=0.001
     )
 
-    # 6. Train all shard models
-    print("\n[4] Training shard models...")
+    # Replace only the affected shard model
+    affected_shard = unlearning_stats["shard_id"]
 
-    models = sisa.train(shards)
+    unlearned_models = list(original_models)
+    unlearned_models[affected_shard] = updated_model
 
-    # 7. Evaluate aggregated model
-    print("\n[5] Evaluating ensemble...")
+    # 5. Full retraining baseline
+    print("\n[5] Running full retraining baseline...")
 
-    accuracy = evaluate_ensemble(
-        models,
+    reference_models, full_retraining_time = full_retrain(
+        shards,
+        sample_id,
+        checkpoint_dir="./checkpoints/full_retrain"
+    )
+
+    # 6. Compare results
+    print("\n[6] Evaluating both approaches...")
+
+    comparison = compare_models(
+        unlearned_models,
+        reference_models,
         test_loader,
         sisa.device
     )
 
-    total_time = time.time() - start_time
+    # 7. Compare predictions on the deleted sample itself
+    deleted_image = images[sample_id].unsqueeze(0)
+
+    _, unlearned_probability = predict_ensemble(
+        unlearned_models,
+        deleted_image,
+        sisa.device
+    )
+
+    _, reference_probability = predict_ensemble(
+        reference_models,
+        deleted_image,
+        sisa.device
+    )
+
+    forget_sample_difference = torch.abs(
+        unlearned_probability - reference_probability
+    ).mean().item()
+
+    # 8. Calculate speedup
+    selective_time = unlearning_stats["unlearning_time"]
+
+    speedup = (
+        full_retraining_time / selective_time
+        if selective_time > 0 else 0
+    )
 
     print("\n========== MODELVAULT RESULTS ==========")
-    print("Dataset: MNIST")
-    print("Number of shards:", len(shards))
-    print("Slices per shard:", len(shards[0]))
-    print("Total checkpoints:", len(shards) * len(shards[0]))
-    print(f"Test accuracy: {accuracy:.2f}%")
-    print(f"Total runtime: {total_time:.2f} seconds")
 
-    print("\nSISA training completed successfully!")
+    print("Deleted sample ID:", sample_id)
+    print("Affected shard:", affected_shard)
+    print("Affected slice:", unlearning_stats["affected_slice"])
+
+    print("Replayed slices:", unlearning_stats["replayed_slices"])
+
+    print(f"Selective unlearning: {selective_time:.2f}s")
+    print(f"Full retraining: {full_retraining_time:.2f}s")
+
+    print(f"Speedup: {speedup:.2f}x")
+
+    print(
+        "Deleted sample probability difference:",
+        f"{forget_sample_difference:.6f}"
+    )
+
+    print(
+        "Test probability difference:",
+        f"{comparison['mean_probability_difference']:.6f}"
+    )
+
+    print("\nDay 2 experiment completed!")
+
+    # Save experiment report
+    os.makedirs("./experiments", exist_ok=True)
+
+    report = {
+        "deleted_sample_id": sample_id,
+        "affected_shard": affected_shard,
+        "affected_slice": unlearning_stats["affected_slice"],
+        "replayed_slices": unlearning_stats["replayed_slices"],
+        "selective_unlearning_time": selective_time,
+        "full_retraining_time": full_retraining_time,
+        "speedup": speedup,
+        "deleted_sample_probability_difference": forget_sample_difference,
+        **comparison
+    }
+
+    with open("./experiments/day2_results.json", "w") as f:
+        json.dump(report, f, indent=4)
+
+    print("\nReport saved to experiments/day2_results.json")
 
 
 if __name__ == "__main__":

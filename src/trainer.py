@@ -10,16 +10,21 @@ def train_slice(
     images,
     labels,
     epochs=2,
-    batch_size=128
+    batch_size=128,
+    seed=42
 ):
     device = next(model.parameters()).device
 
     dataset = TensorDataset(images, labels)
 
+    generator = torch.Generator()
+    generator.manual_seed(seed)
+
     loader = DataLoader(
         dataset,
         batch_size=batch_size,
-        shuffle=True
+        shuffle=True,
+        generator=generator
     )
 
     criterion = nn.CrossEntropyLoss()

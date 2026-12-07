@@ -34,13 +34,17 @@ class SISA:
 
         os.makedirs(self.checkpoint_dir, exist_ok=True)
 
+        self.models = []
+
         start_time = time.time()
 
         for shard_id, shard in enumerate(shards):
 
             print(f"\n========== SHARD {shard_id} ==========")
 
-            # Independent model and optimizer for this shard
+            # Reproducible initialization for each shard
+            torch.manual_seed(1000 + shard_id)
+
             model = MLP().to(self.device)
 
             optimizer = torch.optim.Adam(
@@ -67,26 +71,29 @@ class SISA:
                     optimizer,
                     slice_data["images"],
                     slice_data["labels"],
-                    epochs=self.epochs
+                    epochs=self.epochs,
+                    seed=5000 + shard_id * 100 + slice_id
                 )
 
-                # Save checkpoint after every slice
                 checkpoint_path = os.path.join(
                     shard_dir,
                     f"slice_{slice_id}.pt"
                 )
+
+                processed_ids = torch.cat([
+                    s["sample_ids"] for s in shard[:slice_id + 1]
+                ])
 
                 torch.save({
                     "model_state_dict": model.state_dict(),
                     "optimizer_state_dict": optimizer.state_dict(),
                     "shard_id": shard_id,
                     "slice_id": slice_id,
-                    "processed_sample_ids": torch.cat([
-                        s["sample_ids"] for s in shard[:slice_id + 1]
-                    ]),
+                    "processed_sample_ids": processed_ids,
                     "config": {
                         "epochs": self.epochs,
-                        "learning_rate": self.learning_rate
+                        "learning_rate": self.learning_rate,
+                        "batch_size": 128
                     }
                 }, checkpoint_path)
 
@@ -96,7 +103,6 @@ class SISA:
 
         elapsed = time.time() - start_time
 
-        print("\nSISA training completed.")
-        print(f"Total training time: {elapsed:.2f} seconds")
+        print(f"\nSISA training completed in {elapsed:.2f}s")
 
         return self.models

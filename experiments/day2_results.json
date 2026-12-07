@@ -1,0 +1,13 @@
+{
+    "deleted_sample_id": 1250,
+    "affected_shard": 0,
+    "affected_slice": 2,
+    "replayed_slices": 3,
+    "selective_unlearning_time": 0.48880934715270996,
+    "full_retraining_time": 3.811028242111206,
+    "speedup": 7.796553532190527,
+    "deleted_sample_probability_difference": 0.0,
+    "unlearned_accuracy": 94.38,
+    "reference_accuracy": 94.38,
+    "mean_probability_difference": 0.0
+}
