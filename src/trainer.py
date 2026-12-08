@@ -13,6 +13,14 @@ def train_slice(
     batch_size=128,
     seed=42
 ):
+    if len(images) != len(labels):
+        raise ValueError(
+            "images and labels must contain the same number of samples"
+        )
+
+    if len(images) == 0:
+        return model
+
     device = next(model.parameters()).device
 
     dataset = TensorDataset(images, labels)

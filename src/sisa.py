@@ -1,6 +1,7 @@
 
 import os
 import time
+
 import torch
 
 from src.model import MLP
@@ -29,14 +30,16 @@ class SISA:
         )
 
         self.models = []
+        self.training_time = 0.0
 
     def train(self, shards):
 
         os.makedirs(self.checkpoint_dir, exist_ok=True)
 
         self.models = []
+        self.training_time = 0.0
 
-        start_time = time.time()
+        start_time = time.perf_counter()
 
         for shard_id, shard in enumerate(shards):
 
@@ -66,6 +69,7 @@ class SISA:
                     f"Slice {slice_id}"
                 )
 
+                training_start = time.perf_counter()
                 model = train_slice(
                     model,
                     optimizer,
@@ -73,6 +77,9 @@ class SISA:
                     slice_data["labels"],
                     epochs=self.epochs,
                     seed=5000 + shard_id * 100 + slice_id
+                )
+                self.training_time += (
+                    time.perf_counter() - training_start
                 )
 
                 checkpoint_path = os.path.join(
@@ -101,7 +108,7 @@ class SISA:
 
             self.models.append(model)
 
-        elapsed = time.time() - start_time
+        elapsed = time.perf_counter() - start_time
 
         print(f"\nSISA training completed in {elapsed:.2f}s")
 

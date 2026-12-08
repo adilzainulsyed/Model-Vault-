@@ -1,0 +1,4360 @@
+{
+  "format_version": 1,
+  "generated_at_utc": "2026-12-08T09:59:11.751785+00:00",
+  "dataset": {
+    "name": "MNIST",
+    "original_training_sample_count": 60000,
+    "test_sample_count": 10000,
+    "input_normalization": {
+      "mean": 0.1307,
+      "standard_deviation": 0.3081
+    }
+  },
+  "model": {
+    "architecture": "MLP: 784 -> 256 -> 128 -> 10 with ReLU",
+    "shards": 5,
+    "slices_per_shard": 5,
+    "epochs_per_slice": 2,
+    "batch_size": 128,
+    "learning_rate": 0.001
+  },
+  "reproducibility": {
+    "partition_seed": 42,
+    "deletion_cohort_seed": 2026,
+    "shard_initialization_seed": "1000 + shard_id",
+    "slice_dataloader_seed": "5000 + shard_id * 100 + slice_id",
+    "cohorts_are_nested": true,
+    "test_loader_shuffle": false
+  },
+  "runtime_environment": {
+    "device": "cpu",
+    "device_name": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "pytorch_version": "2.15.0+cpu",
+    "python_version": "3.12.7"
+  },
+  "baseline_checkpoint_integrity": {
+    "sha256_before": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+    "sha256_after": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+    "unchanged": true
+  },
+  "timing_boundaries": {
+    "selective_end_to_end": "unlearn_samples wall time: ID and metadata validation, source-tree hashing, copying baseline checkpoints, checkpoint restore, replay, checkpoint writes, and final source-tree verification.",
+    "selective_training_only": "Sum of train_slice calls during selective replay; excludes checkpoint hashing, copying, loading, and saving.",
+    "full_retraining_end_to_end": "full_retrain_samples wall time: deletion-set filtering, SISA/model initialization, training, and checkpoint writes.",
+    "full_retraining_training_only": "Sum of train_slice calls across all shards during full retraining; excludes deletion filtering, initialization, and checkpoint I/O.",
+    "shared_setup": "Initial baseline training and model evaluation are excluded from per-workload method timings."
+  },
+  "workloads": [
+    {
+      "workload_size": 1,
+      "dataset_context": {
+        "original_training_sample_count": 60000,
+        "deleted_sample_count": 1,
+        "remaining_training_sample_count": 59999,
+        "percentage_deleted": 0.0016666666666666668
+      },
+      "deleted_samples": [
+        {
+          "sample_id": 30374,
+          "shard_id": 0,
+          "slice_id": 4
+        }
+      ],
+      "affected_shards": [
+        0
+      ],
+      "affected_slices_by_shard": {
+        "0": [
+          4
+        ]
+      },
+      "earliest_affected_slice_by_shard": {
+        "0": 4
+      },
+      "replayed_slices_by_shard": {
+        "0": 1
+      },
+      "replayed_slices": 1,
+      "metrics": {
+        "metrics_by_model": {
+          "original": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18662096527814864,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 100.0,
+              "mean_cross_entropy_loss": 0.3872663378715515,
+              "sample_count": 1
+            },
+            "retain": {
+              "accuracy_percent": 94.63991066517775,
+              "mean_cross_entropy_loss": 0.18688411960129095,
+              "sample_count": 59999
+            }
+          },
+          "selectively_unlearned": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18669317716360093,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 100.0,
+              "mean_cross_entropy_loss": 0.5459873676300049,
+              "sample_count": 1
+            },
+            "retain": {
+              "accuracy_percent": 94.55657594293238,
+              "mean_cross_entropy_loss": 0.18731691105393292,
+              "sample_count": 59999
+            }
+          },
+          "fully_retrained": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18669317716360093,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 100.0,
+              "mean_cross_entropy_loss": 0.5459873676300049,
+              "sample_count": 1
+            },
+            "retain": {
+              "accuracy_percent": 94.55657594293238,
+              "mean_cross_entropy_loss": 0.18731691105393292,
+              "sample_count": 59999
+            }
+          }
+        },
+        "pairwise_comparisons": {
+          "original_vs_selectively_unlearned": {
+            "test": {
+              "prediction_agreement_percent": 99.5199978351593,
+              "mean_absolute_probability_difference": 0.0015161517076194286,
+              "maximum_absolute_probability_difference": 0.11320094764232635,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -7.221188545228352e-05
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.021092910319566727,
+              "maximum_absolute_probability_difference": 0.10329820215702057,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -0.15872102975845337
+            },
+            "retain": {
+              "prediction_agreement_percent": 99.50498938560486,
+              "mean_absolute_probability_difference": 0.0015830600168555975,
+              "maximum_absolute_probability_difference": 0.11975762248039246,
+              "accuracy_difference_percentage_points": 0.0833347222453682,
+              "loss_difference": -0.0004327914526419674
+            }
+          },
+          "original_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 99.5199978351593,
+              "mean_absolute_probability_difference": 0.0015161517076194286,
+              "maximum_absolute_probability_difference": 0.11320094764232635,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -7.221188545228352e-05
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.021092910319566727,
+              "maximum_absolute_probability_difference": 0.10329820215702057,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -0.15872102975845337
+            },
+            "retain": {
+              "prediction_agreement_percent": 99.50498938560486,
+              "mean_absolute_probability_difference": 0.0015830600168555975,
+              "maximum_absolute_probability_difference": 0.11975762248039246,
+              "accuracy_difference_percentage_points": 0.0833347222453682,
+              "loss_difference": -0.0004327914526419674
+            }
+          },
+          "selectively_unlearned_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "retain": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "selective_unlearning_end_to_end_runtime_seconds": 0.3988223999999718,
+        "selective_unlearning_training_only_runtime_seconds": 0.10106160000032105,
+        "full_retraining_end_to_end_runtime_seconds": 2.9467792000000372,
+        "full_retraining_training_only_runtime_seconds": 2.6913786000000073,
+        "end_to_end_runtime_speedup": 7.388700333783271,
+        "training_only_runtime_speedup": 26.631070554903715,
+        "distinct_retained_records_replayed": 2399,
+        "selective_sample_presentations": 4798,
+        "full_retraining_sample_presentations": 119998,
+        "estimated_avoided_sample_work_percentage": 96.0016000266671
+      },
+      "checkpoint_hashes": {
+        "baseline_source_sha256": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+        "selective_output_sha256": "606e35d88e9994e8529ceb7483dde12b41d94eb4284014ee33aba97b6e65a5a7",
+        "full_retraining_output_sha256": "e1bea8e5c22856ff5b15d87b9033fb64f4504f8380076f604249d377c9e836ac"
+      }
+    },
+    {
+      "workload_size": 10,
+      "dataset_context": {
+        "original_training_sample_count": 60000,
+        "deleted_sample_count": 10,
+        "remaining_training_sample_count": 59990,
+        "percentage_deleted": 0.016666666666666666
+      },
+      "deleted_samples": [
+        {
+          "sample_id": 10723,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 12868,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 15000,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 21182,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 23332,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 30374,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 33152,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 35139,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 40092,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 58044,
+          "shard_id": 0,
+          "slice_id": 1
+        }
+      ],
+      "affected_shards": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "affected_slices_by_shard": {
+        "0": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "1": [
+          0,
+          1,
+          3
+        ],
+        "2": [
+          1
+        ],
+        "4": [
+          1,
+          3
+        ]
+      },
+      "earliest_affected_slice_by_shard": {
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "4": 1
+      },
+      "replayed_slices_by_shard": {
+        "0": 5,
+        "1": 5,
+        "2": 4,
+        "4": 4
+      },
+      "replayed_slices": 18,
+      "metrics": {
+        "metrics_by_model": {
+          "original": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18662096527814864,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 90.0,
+              "mean_cross_entropy_loss": 0.18510507345199584,
+              "sample_count": 10
+            },
+            "retain": {
+              "accuracy_percent": 94.6407734622437,
+              "mean_cross_entropy_loss": 0.18688775615943315,
+              "sample_count": 59990
+            }
+          },
+          "selectively_unlearned": {
+            "test": {
+              "accuracy_percent": 94.4,
+              "mean_cross_entropy_loss": 0.18606448652744292,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 90.0,
+              "mean_cross_entropy_loss": 0.2100461959838867,
+              "sample_count": 10
+            },
+            "retain": {
+              "accuracy_percent": 94.57742957159526,
+              "mean_cross_entropy_loss": 0.18755725050473296,
+              "sample_count": 59990
+            }
+          },
+          "fully_retrained": {
+            "test": {
+              "accuracy_percent": 94.4,
+              "mean_cross_entropy_loss": 0.18606448652744292,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 90.0,
+              "mean_cross_entropy_loss": 0.2100461959838867,
+              "sample_count": 10
+            },
+            "retain": {
+              "accuracy_percent": 94.57742957159526,
+              "mean_cross_entropy_loss": 0.18755725050473296,
+              "sample_count": 59990
+            }
+          }
+        },
+        "pairwise_comparisons": {
+          "original_vs_selectively_unlearned": {
+            "test": {
+              "prediction_agreement_percent": 99.39000010490417,
+              "mean_absolute_probability_difference": 0.002326622139662504,
+              "maximum_absolute_probability_difference": 0.18502888083457947,
+              "accuracy_difference_percentage_points": -0.04000000000000625,
+              "loss_difference": 0.000556478750705719
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.004668536130338907,
+              "maximum_absolute_probability_difference": 0.11754880845546722,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -0.024941122531890875
+            },
+            "retain": {
+              "prediction_agreement_percent": 99.28321242332458,
+              "mean_absolute_probability_difference": 0.0024531290400773287,
+              "maximum_absolute_probability_difference": 0.1810094714164734,
+              "accuracy_difference_percentage_points": 0.06334389064844004,
+              "loss_difference": -0.0006694943452998092
+            }
+          },
+          "original_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 99.39000010490417,
+              "mean_absolute_probability_difference": 0.002326622139662504,
+              "maximum_absolute_probability_difference": 0.18502888083457947,
+              "accuracy_difference_percentage_points": -0.04000000000000625,
+              "loss_difference": 0.000556478750705719
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.004668536130338907,
+              "maximum_absolute_probability_difference": 0.11754880845546722,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -0.024941122531890875
+            },
+            "retain": {
+              "prediction_agreement_percent": 99.28321242332458,
+              "mean_absolute_probability_difference": 0.0024531290400773287,
+              "maximum_absolute_probability_difference": 0.1810094714164734,
+              "accuracy_difference_percentage_points": 0.06334389064844004,
+              "loss_difference": -0.0006694943452998092
+            }
+          },
+          "selectively_unlearned_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "retain": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "selective_unlearning_end_to_end_runtime_seconds": 2.585310400000253,
+        "selective_unlearning_training_only_runtime_seconds": 2.0906086000004507,
+        "full_retraining_end_to_end_runtime_seconds": 3.057948199999828,
+        "full_retraining_training_only_runtime_seconds": 2.827696900000319,
+        "end_to_end_runtime_speedup": 1.1828166552068675,
+        "training_only_runtime_speedup": 1.3525711603787096,
+        "distinct_retained_records_replayed": 43190,
+        "selective_sample_presentations": 86380,
+        "full_retraining_sample_presentations": 119980,
+        "estimated_avoided_sample_work_percentage": 28.004667444574093
+      },
+      "checkpoint_hashes": {
+        "baseline_source_sha256": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+        "selective_output_sha256": "40e9b421019c1f57f4489e811d1845d92b1f4af0c688abbf2b2837efebdd2517",
+        "full_retraining_output_sha256": "6bf08888642f487b97a596fe31d6cc63fd50bc01eb1301c839dbdd9763a27800"
+      }
+    },
+    {
+      "workload_size": 50,
+      "dataset_context": {
+        "original_training_sample_count": 60000,
+        "deleted_sample_count": 50,
+        "remaining_training_sample_count": 59950,
+        "percentage_deleted": 0.08333333333333333
+      },
+      "deleted_samples": [
+        {
+          "sample_id": 2470,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 3130,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 10187,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10723,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 10747,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 12089,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 12868,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 13642,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 14738,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 14941,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 14955,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15000,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15887,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 17030,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 18002,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 18801,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 20253,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 20728,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 20850,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 21182,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21520,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 22349,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 23332,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 23784,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 26400,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 26969,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 27264,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 27792,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 28450,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 29329,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 30374,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 30970,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 32512,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 33152,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 34303,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 35139,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 37384,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 39892,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 40092,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 40887,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 41514,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 42527,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 48206,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 48854,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 53543,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 54348,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 54862,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 55113,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 55738,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 58044,
+          "shard_id": 0,
+          "slice_id": 1
+        }
+      ],
+      "affected_shards": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "affected_slices_by_shard": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "earliest_affected_slice_by_shard": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "replayed_slices_by_shard": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5
+      },
+      "replayed_slices": 25,
+      "metrics": {
+        "metrics_by_model": {
+          "original": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18662096527814864,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 96.0,
+              "mean_cross_entropy_loss": 0.16022710800170897,
+              "sample_count": 50
+            },
+            "retain": {
+              "accuracy_percent": 94.63886572143453,
+              "mean_cross_entropy_loss": 0.18690969336321198,
+              "sample_count": 59950
+            }
+          },
+          "selectively_unlearned": {
+            "test": {
+              "accuracy_percent": 94.37,
+              "mean_cross_entropy_loss": 0.1869016506075859,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 96.0,
+              "mean_cross_entropy_loss": 0.18517847061157228,
+              "sample_count": 50
+            },
+            "retain": {
+              "accuracy_percent": 94.54378648874062,
+              "mean_cross_entropy_loss": 0.18562977336862865,
+              "sample_count": 59950
+            }
+          },
+          "fully_retrained": {
+            "test": {
+              "accuracy_percent": 94.37,
+              "mean_cross_entropy_loss": 0.1869016506075859,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 96.0,
+              "mean_cross_entropy_loss": 0.18517847061157228,
+              "sample_count": 50
+            },
+            "retain": {
+              "accuracy_percent": 94.54378648874062,
+              "mean_cross_entropy_loss": 0.18562977336862865,
+              "sample_count": 59950
+            }
+          }
+        },
+        "pairwise_comparisons": {
+          "original_vs_selectively_unlearned": {
+            "test": {
+              "prediction_agreement_percent": 98.36000204086304,
+              "mean_absolute_probability_difference": 0.005732263904064894,
+              "maximum_absolute_probability_difference": 0.36230307817459106,
+              "accuracy_difference_percentage_points": -0.010000000000005116,
+              "loss_difference": -0.000280685329437258
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.006694572512060404,
+              "maximum_absolute_probability_difference": 0.18491947650909424,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -0.024951362609863303
+            },
+            "retain": {
+              "prediction_agreement_percent": 98.35529327392578,
+              "mean_absolute_probability_difference": 0.005735380109399557,
+              "maximum_absolute_probability_difference": 0.35616034269332886,
+              "accuracy_difference_percentage_points": 0.09507923269390517,
+              "loss_difference": 0.0012799199945833228
+            }
+          },
+          "original_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 98.36000204086304,
+              "mean_absolute_probability_difference": 0.005732263904064894,
+              "maximum_absolute_probability_difference": 0.36230307817459106,
+              "accuracy_difference_percentage_points": -0.010000000000005116,
+              "loss_difference": -0.000280685329437258
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.006694572512060404,
+              "maximum_absolute_probability_difference": 0.18491947650909424,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": -0.024951362609863303
+            },
+            "retain": {
+              "prediction_agreement_percent": 98.35529327392578,
+              "mean_absolute_probability_difference": 0.005735380109399557,
+              "maximum_absolute_probability_difference": 0.35616034269332886,
+              "accuracy_difference_percentage_points": 0.09507923269390517,
+              "loss_difference": 0.0012799199945833228
+            }
+          },
+          "selectively_unlearned_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "retain": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "selective_unlearning_end_to_end_runtime_seconds": 3.325485200000003,
+        "selective_unlearning_training_only_runtime_seconds": 2.73499209999909,
+        "full_retraining_end_to_end_runtime_seconds": 3.159696300000178,
+        "full_retraining_training_only_runtime_seconds": 2.896327499999643,
+        "end_to_end_runtime_speedup": 0.9501459516344187,
+        "training_only_runtime_speedup": 1.0589893477208239,
+        "distinct_retained_records_replayed": 59950,
+        "selective_sample_presentations": 119900,
+        "full_retraining_sample_presentations": 119900,
+        "estimated_avoided_sample_work_percentage": 0.0
+      },
+      "checkpoint_hashes": {
+        "baseline_source_sha256": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+        "selective_output_sha256": "1740ab0aebfc4d65c11b2a3ce2a774f1d7f36b07165afd0dde58db2ac6ebb597",
+        "full_retraining_output_sha256": "32b0d0c8bc0a7ba8e5a640a388d892cbf87ff7b3656c5c24698f616cb47dba79"
+      }
+    },
+    {
+      "workload_size": 100,
+      "dataset_context": {
+        "original_training_sample_count": 60000,
+        "deleted_sample_count": 100,
+        "remaining_training_sample_count": 59900,
+        "percentage_deleted": 0.16666666666666666
+      },
+      "deleted_samples": [
+        {
+          "sample_id": 1141,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 2470,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 2941,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 3130,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 3379,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 4921,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 5315,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 5585,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 6202,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 6717,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 6736,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 7324,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 10187,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10723,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 10747,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10847,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 11089,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 12089,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 12868,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 13498,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 13642,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 14005,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 14738,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 14941,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 14955,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15000,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15887,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 17030,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 18002,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 18037,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 18387,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 18801,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 19591,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 19982,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 20253,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 20728,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 20850,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 21182,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21520,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 22349,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 22367,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 22838,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 23332,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 23784,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 25986,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 26400,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 26580,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 26764,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 26969,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 27264,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 27792,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 28276,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 28450,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 29329,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 30374,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 30970,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 32162,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 32512,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 33152,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 33208,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 33523,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 34303,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 35103,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 35139,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 35480,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 37231,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 37384,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 38429,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 39796,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 39892,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 40092,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 40887,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 41045,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 41514,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 42234,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 42527,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 42718,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 43408,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 45438,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 46144,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 48206,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 48854,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 49370,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 50108,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 51881,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 52677,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 53543,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 54348,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 54604,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 54862,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 55113,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 55295,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 55738,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 56829,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 56977,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 57536,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 57945,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 58044,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 59451,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 59912,
+          "shard_id": 3,
+          "slice_id": 1
+        }
+      ],
+      "affected_shards": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "affected_slices_by_shard": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "earliest_affected_slice_by_shard": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "replayed_slices_by_shard": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5
+      },
+      "replayed_slices": 25,
+      "metrics": {
+        "metrics_by_model": {
+          "original": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18662096527814864,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 94.0,
+              "mean_cross_entropy_loss": 0.21730941772460938,
+              "sample_count": 100
+            },
+            "retain": {
+              "accuracy_percent": 94.64106844741235,
+              "mean_cross_entropy_loss": 0.18683667057941672,
+              "sample_count": 59900
+            }
+          },
+          "selectively_unlearned": {
+            "test": {
+              "accuracy_percent": 94.31,
+              "mean_cross_entropy_loss": 0.19002597098350524,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 95.0,
+              "mean_cross_entropy_loss": 0.24674427032470703,
+              "sample_count": 100
+            },
+            "retain": {
+              "accuracy_percent": 94.43906510851419,
+              "mean_cross_entropy_loss": 0.1898257087427308,
+              "sample_count": 59900
+            }
+          },
+          "fully_retrained": {
+            "test": {
+              "accuracy_percent": 94.31,
+              "mean_cross_entropy_loss": 0.19002597098350524,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 95.0,
+              "mean_cross_entropy_loss": 0.24674427032470703,
+              "sample_count": 100
+            },
+            "retain": {
+              "accuracy_percent": 94.43906510851419,
+              "mean_cross_entropy_loss": 0.1898257087427308,
+              "sample_count": 59900
+            }
+          }
+        },
+        "pairwise_comparisons": {
+          "original_vs_selectively_unlearned": {
+            "test": {
+              "prediction_agreement_percent": 98.29000234603882,
+              "mean_absolute_probability_difference": 0.005538309458643198,
+              "maximum_absolute_probability_difference": 0.344387412071228,
+              "accuracy_difference_percentage_points": 0.04999999999999716,
+              "loss_difference": -0.003405005705356595
+            },
+            "forget": {
+              "prediction_agreement_percent": 99.00000095367432,
+              "mean_absolute_probability_difference": 0.0061577968299388885,
+              "maximum_absolute_probability_difference": 0.22604072093963623,
+              "accuracy_difference_percentage_points": -1.0,
+              "loss_difference": -0.02943485260009765
+            },
+            "retain": {
+              "prediction_agreement_percent": 98.27045202255249,
+              "mean_absolute_probability_difference": 0.0055421036668121815,
+              "maximum_absolute_probability_difference": 0.38426393270492554,
+              "accuracy_difference_percentage_points": 0.2020033388981659,
+              "loss_difference": -0.002989038163314084
+            }
+          },
+          "original_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 98.29000234603882,
+              "mean_absolute_probability_difference": 0.005538309458643198,
+              "maximum_absolute_probability_difference": 0.344387412071228,
+              "accuracy_difference_percentage_points": 0.04999999999999716,
+              "loss_difference": -0.003405005705356595
+            },
+            "forget": {
+              "prediction_agreement_percent": 99.00000095367432,
+              "mean_absolute_probability_difference": 0.0061577968299388885,
+              "maximum_absolute_probability_difference": 0.22604072093963623,
+              "accuracy_difference_percentage_points": -1.0,
+              "loss_difference": -0.02943485260009765
+            },
+            "retain": {
+              "prediction_agreement_percent": 98.27045202255249,
+              "mean_absolute_probability_difference": 0.0055421036668121815,
+              "maximum_absolute_probability_difference": 0.38426393270492554,
+              "accuracy_difference_percentage_points": 0.2020033388981659,
+              "loss_difference": -0.002989038163314084
+            }
+          },
+          "selectively_unlearned_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "retain": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "selective_unlearning_end_to_end_runtime_seconds": 3.4994149999997717,
+        "selective_unlearning_training_only_runtime_seconds": 2.9316180999994685,
+        "full_retraining_end_to_end_runtime_seconds": 3.7147712000000865,
+        "full_retraining_training_only_runtime_seconds": 3.4477145000000746,
+        "end_to_end_runtime_speedup": 1.0615406289337872,
+        "training_only_runtime_speedup": 1.1760448947974156,
+        "distinct_retained_records_replayed": 59900,
+        "selective_sample_presentations": 119800,
+        "full_retraining_sample_presentations": 119800,
+        "estimated_avoided_sample_work_percentage": 0.0
+      },
+      "checkpoint_hashes": {
+        "baseline_source_sha256": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+        "selective_output_sha256": "e659f7b7fdd9e3b8f0fe455aa2991fe2f17103f9873085e5a0fd07e3c1571472",
+        "full_retraining_output_sha256": "570df309e2b5347184b11a76796cf4c7df28a3d0f31f197cb24c46460bc0352d"
+      }
+    },
+    {
+      "workload_size": 500,
+      "dataset_context": {
+        "original_training_sample_count": 60000,
+        "deleted_sample_count": 500,
+        "remaining_training_sample_count": 59500,
+        "percentage_deleted": 0.8333333333333334
+      },
+      "deleted_samples": [
+        {
+          "sample_id": 26,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 199,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 252,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 307,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 520,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 547,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 698,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 756,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 766,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 993,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 1104,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 1141,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 1214,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 1225,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 1251,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 1385,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 1620,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 1732,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 1766,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 1859,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 2142,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 2334,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 2422,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 2470,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 2701,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 2857,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 2906,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 2941,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 2965,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 2992,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 3056,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 3130,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 3206,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 3319,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 3379,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 3916,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 3993,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 4001,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 4150,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 4369,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 4500,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 4921,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 5315,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 5585,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 5806,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 5973,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 5975,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 6202,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 6271,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 6299,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 6559,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 6717,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 6736,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 6739,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 6772,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 6925,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 6989,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 6994,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 7040,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 7149,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 7188,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 7324,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 7583,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 7728,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 7901,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 8014,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 8099,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 8262,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 8267,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 8349,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 8350,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 8477,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 8542,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 8626,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 8688,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 8745,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 8942,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 9173,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 9273,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 9348,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 9451,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 9526,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 9734,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 10044,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10184,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10187,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10259,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 10400,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 10473,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 10478,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 10556,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 10610,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 10638,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 10723,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 10747,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 10847,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 10853,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 11070,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 11089,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 11259,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 11611,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 11620,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 11810,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 11989,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 12089,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 12159,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 12468,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 12494,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 12585,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 12785,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 12868,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 13075,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 13182,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 13298,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 13498,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 13642,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 13722,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 13863,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 13865,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 13880,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 13882,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 13943,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 14005,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 14220,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 14445,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 14477,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 14738,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 14842,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 14941,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 14955,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15000,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15086,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 15185,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 15332,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 15540,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 15787,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 15861,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 15887,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 15918,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 15936,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 15973,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 16002,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 16038,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 16063,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 16422,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 16551,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 16670,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 16958,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 16961,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 16975,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 17030,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 17232,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 17355,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 17427,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 18002,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 18030,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 18037,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 18113,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 18128,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 18164,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 18204,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 18207,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 18356,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 18387,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 18633,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 18801,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 18859,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 18914,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 19186,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 19457,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 19514,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 19591,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 19885,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 19936,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 19982,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 20253,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 20323,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 20359,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 20708,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 20728,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 20761,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 20850,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 21091,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21182,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21290,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 21520,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21526,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 21658,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 21703,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21854,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 21960,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 22055,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 22157,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 22277,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 22349,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 22367,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 22496,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 22770,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 22838,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 22914,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 22939,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 22952,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 23332,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 23364,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 23740,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 23784,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 24206,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 24254,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 24343,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 24640,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 24770,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 25040,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 25318,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 25669,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 25986,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 26212,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 26273,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 26306,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 26400,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 26438,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 26580,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 26676,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 26764,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 26847,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 26851,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 26969,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 26986,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 27260,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 27264,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 27417,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 27684,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 27792,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 27819,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 27826,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 28012,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 28177,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 28234,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 28276,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 28325,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 28432,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 28450,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 29067,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 29226,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 29329,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 29408,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 29531,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 29752,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 29820,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 29895,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 30033,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 30374,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 30492,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 30551,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 30705,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 30970,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 31337,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 31354,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 31558,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 31691,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 31702,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 31770,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 32162,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 32337,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 32356,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 32512,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 32619,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 32879,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 33065,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 33152,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 33208,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 33356,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 33523,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 33560,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 33609,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 33641,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 33666,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 33734,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 33891,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 33922,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 33959,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 33964,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 33966,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 34009,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 34013,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 34143,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 34255,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 34303,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 34307,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 34963,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 35038,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35054,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 35084,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 35103,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 35139,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 35204,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35244,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 35270,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35331,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 35389,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 35480,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35754,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 35775,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35788,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35790,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 35855,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 35917,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 36001,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 36007,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 36203,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 36219,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 36399,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 36829,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 36969,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 37027,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 37231,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 37242,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 37314,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 37374,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 37384,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 37557,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 37780,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 37799,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 37846,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 38374,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 38429,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 38563,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 38785,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 39002,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 39023,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 39326,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 39420,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 39532,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 39557,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 39696,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 39726,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 39793,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 39796,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 39892,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 39916,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 40092,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 40109,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 40278,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 40321,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 40432,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 40608,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 40857,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 40887,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 41045,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 41069,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 41140,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 41377,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 41514,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 41855,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 42018,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 42061,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 42131,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 42234,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 42409,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 42527,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 42718,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 42765,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 43079,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 43290,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 43408,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 43480,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 43524,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 43575,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 43824,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 44107,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 44160,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 44174,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 44175,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 44256,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 44382,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 44757,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 44776,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 44946,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 44995,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 45013,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 45190,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 45265,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 45286,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 45291,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 45438,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 45449,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 45567,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 45625,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 46144,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 46367,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 46404,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 46406,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 46458,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 46515,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 46530,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 46782,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 46889,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 47118,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 47178,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 47209,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 47270,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 47337,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 47662,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 47872,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 47876,
+          "shard_id": 1,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 47884,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 48206,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 48308,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 48328,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 48352,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 48430,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 48691,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 48854,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 49129,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 49142,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 49161,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 49182,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 49283,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 49343,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 49370,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 49442,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 49477,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 49532,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 49746,
+          "shard_id": 3,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 49773,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 49888,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 49984,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 50107,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 50108,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 50277,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 50620,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 50701,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 50753,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 51086,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 51502,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 51516,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 51584,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 51709,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 51881,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 51893,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 52202,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 52341,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 52384,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 52590,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 52677,
+          "shard_id": 4,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 53221,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 53274,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 53543,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 53579,
+          "shard_id": 3,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 53776,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 53967,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 54087,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 54339,
+          "shard_id": 1,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 54348,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 54490,
+          "shard_id": 2,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 54584,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 54604,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 54627,
+          "shard_id": 1,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 54736,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 54862,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 55016,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 55113,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 55202,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 55241,
+          "shard_id": 0,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 55295,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 55343,
+          "shard_id": 3,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 55371,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 55738,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 55932,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 55945,
+          "shard_id": 1,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 56154,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 56404,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 56590,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 56750,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 56829,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 56836,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 56870,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 56963,
+          "shard_id": 4,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 56977,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 57098,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 57267,
+          "shard_id": 4,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 57495,
+          "shard_id": 2,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 57536,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 57575,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 57778,
+          "shard_id": 1,
+          "slice_id": 3
+        },
+        {
+          "sample_id": 57945,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 58044,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 58146,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 58149,
+          "shard_id": 0,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 58301,
+          "shard_id": 4,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 58422,
+          "shard_id": 2,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 58540,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 58756,
+          "shard_id": 0,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 58965,
+          "shard_id": 3,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 59063,
+          "shard_id": 0,
+          "slice_id": 1
+        },
+        {
+          "sample_id": 59156,
+          "shard_id": 4,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 59443,
+          "shard_id": 3,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 59451,
+          "shard_id": 2,
+          "slice_id": 0
+        },
+        {
+          "sample_id": 59482,
+          "shard_id": 2,
+          "slice_id": 4
+        },
+        {
+          "sample_id": 59829,
+          "shard_id": 0,
+          "slice_id": 2
+        },
+        {
+          "sample_id": 59912,
+          "shard_id": 3,
+          "slice_id": 1
+        }
+      ],
+      "affected_shards": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "affected_slices_by_shard": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "earliest_affected_slice_by_shard": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "replayed_slices_by_shard": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5
+      },
+      "replayed_slices": 25,
+      "metrics": {
+        "metrics_by_model": {
+          "original": {
+            "test": {
+              "accuracy_percent": 94.36,
+              "mean_cross_entropy_loss": 0.18662096527814864,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 96.0,
+              "mean_cross_entropy_loss": 0.16295064926147462,
+              "sample_count": 500
+            },
+            "retain": {
+              "accuracy_percent": 94.62857142857143,
+              "mean_cross_entropy_loss": 0.1870886081968035,
+              "sample_count": 59500
+            }
+          },
+          "selectively_unlearned": {
+            "test": {
+              "accuracy_percent": 94.49,
+              "mean_cross_entropy_loss": 0.18807347639799118,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 95.2,
+              "mean_cross_entropy_loss": 0.1751477699279785,
+              "sample_count": 500
+            },
+            "retain": {
+              "accuracy_percent": 94.59831932773109,
+              "mean_cross_entropy_loss": 0.18944691774224032,
+              "sample_count": 59500
+            }
+          },
+          "fully_retrained": {
+            "test": {
+              "accuracy_percent": 94.49,
+              "mean_cross_entropy_loss": 0.18807347639799118,
+              "sample_count": 10000
+            },
+            "forget": {
+              "accuracy_percent": 95.2,
+              "mean_cross_entropy_loss": 0.1751477699279785,
+              "sample_count": 500
+            },
+            "retain": {
+              "accuracy_percent": 94.59831932773109,
+              "mean_cross_entropy_loss": 0.18944691774224032,
+              "sample_count": 59500
+            }
+          }
+        },
+        "pairwise_comparisons": {
+          "original_vs_selectively_unlearned": {
+            "test": {
+              "prediction_agreement_percent": 98.7999975681305,
+              "mean_absolute_probability_difference": 0.004625880625098944,
+              "maximum_absolute_probability_difference": 0.3081768751144409,
+              "accuracy_difference_percentage_points": -0.12999999999999545,
+              "loss_difference": -0.0014525111198425422
+            },
+            "forget": {
+              "prediction_agreement_percent": 98.60000014305115,
+              "mean_absolute_probability_difference": 0.00512270163744688,
+              "maximum_absolute_probability_difference": 0.2958258390426636,
+              "accuracy_difference_percentage_points": 0.7999999999999972,
+              "loss_difference": -0.012197120666503886
+            },
+            "retain": {
+              "prediction_agreement_percent": 98.72773289680481,
+              "mean_absolute_probability_difference": 0.004751210566610098,
+              "maximum_absolute_probability_difference": 0.34766966104507446,
+              "accuracy_difference_percentage_points": 0.030252100840343132,
+              "loss_difference": -0.0023583095454368097
+            }
+          },
+          "original_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 98.7999975681305,
+              "mean_absolute_probability_difference": 0.004625880625098944,
+              "maximum_absolute_probability_difference": 0.3081768751144409,
+              "accuracy_difference_percentage_points": -0.12999999999999545,
+              "loss_difference": -0.0014525111198425422
+            },
+            "forget": {
+              "prediction_agreement_percent": 98.60000014305115,
+              "mean_absolute_probability_difference": 0.00512270163744688,
+              "maximum_absolute_probability_difference": 0.2958258390426636,
+              "accuracy_difference_percentage_points": 0.7999999999999972,
+              "loss_difference": -0.012197120666503886
+            },
+            "retain": {
+              "prediction_agreement_percent": 98.72773289680481,
+              "mean_absolute_probability_difference": 0.004751210566610098,
+              "maximum_absolute_probability_difference": 0.34766966104507446,
+              "accuracy_difference_percentage_points": 0.030252100840343132,
+              "loss_difference": -0.0023583095454368097
+            }
+          },
+          "selectively_unlearned_vs_fully_retrained": {
+            "test": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "forget": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            },
+            "retain": {
+              "prediction_agreement_percent": 100.0,
+              "mean_absolute_probability_difference": 0.0,
+              "maximum_absolute_probability_difference": 0.0,
+              "accuracy_difference_percentage_points": 0.0,
+              "loss_difference": 0.0
+            }
+          }
+        }
+      },
+      "efficiency": {
+        "selective_unlearning_end_to_end_runtime_seconds": 3.8243603999999323,
+        "selective_unlearning_training_only_runtime_seconds": 3.165617100000418,
+        "full_retraining_end_to_end_runtime_seconds": 3.083490200000142,
+        "full_retraining_training_only_runtime_seconds": 2.8365301999988333,
+        "end_to_end_runtime_speedup": 0.8062760507613761,
+        "training_only_runtime_speedup": 0.8960433654463323,
+        "distinct_retained_records_replayed": 59500,
+        "selective_sample_presentations": 119000,
+        "full_retraining_sample_presentations": 119000,
+        "estimated_avoided_sample_work_percentage": 0.0
+      },
+      "checkpoint_hashes": {
+        "baseline_source_sha256": "7db2d1bc7dac5cdfd436a73079b5def439463b1b270120935438303cfde2ae25",
+        "selective_output_sha256": "f049e38529c6c089bae300e625bb0790136894d36205584f71986ffd6d3ededa",
+        "full_retraining_output_sha256": "1e66c23217eb6620201f66d559d37371a726b94bf5d4a6788b77373cc84626a1"
+      }
+    }
+  ],
+  "interpretation": {
+    "avoided_sample_work": "An estimate based on sample presentations; it is not measured runtime.",
+    "forget_set_accuracy": "Forget-set accuracy alone is not proof of successful unlearning.",
+    "machine_unlearning_claim": "These are empirical comparisons, not formal proof or certification of machine unlearning."
+  }
+}
