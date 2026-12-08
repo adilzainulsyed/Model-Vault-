@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+venv/
+.venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.dump
+*.pt
+checkpoints/
+unlearning_runs/
+experiments/
+data/
+frontend/
+node_modules/

@@ -1,6 +1,5 @@
-.env
+*.dump
 
-@"
 venv/
 .venv/
 env/
@@ -10,6 +9,7 @@ __pycache__/
 
 .env
 .env.*
+!.env.example
 
 .ipynb_checkpoints/
 .vscode/
@@ -18,5 +18,3 @@ __pycache__/
 Thumbs.db
 
 checkpoints/
-"@ | Set-Content .gitignore
-
